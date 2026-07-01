@@ -1,0 +1,87 @@
+git-O-git(1)
+============
+
+NAME
+----
+git-O-git - Store experimental graph snapshots as Git objects
+
+
+SYNOPSIS
+--------
+[verse]
+'git O-git' snapshot [--stdin] [--intent=<text>] [--ref=<ref>] [--no-update-ref]
+		[--parent=<object>] [<object>...]
+'git O-git' show [--ref=<ref>] [<object>]
+'git O-git' list [--ref=<ref>]
+
+
+DESCRIPTION
+-----------
+`git O-git` is an experimental plumbing command for graph-native project
+state. It stores a small `graph v1` payload as an ordinary Git blob and, by
+default, updates `refs/graphs/main` to point at that blob.
+
+This is deliberately compatible with today's object database. The payload is a
+blob first, so ordinary commands such as linkgit:git-cat-file[1] can inspect it.
+A later repository-format experiment can promote the same payload discipline to
+a native graph object type.
+
+
+COMMANDS
+--------
+snapshot::
+	Create a `graph v1` snapshot payload, write it as a blob object, print the
+	blob object ID, and update the graph ref unless `--no-update-ref` is used.
+	With `--stdin`, read the complete graph payload from standard input instead
+	of building the small line-oriented payload internally.
+
+show::
+	Print a graph payload from an explicit object ID, or from the configured
+	graph ref when no object is given.
+
+list::
+	Print the current object ID and ref name for the graph ref.
+
+
+OPTIONS
+-------
+--intent=<text>::
+	Human intent string stored in the graph payload.
+
+--ref=<ref>::
+	Graph ref to update or read. Defaults to `refs/graphs/main`.
+
+--no-update-ref::
+	With `snapshot`, write the blob object but leave the graph ref unchanged.
+
+--stdin::
+	Read the complete graph payload from standard input. This is the integration
+	point for higher-level capture tools that want Git to own object/ref storage.
+
+--parent=<object>::
+	Explicit parent graph object. If omitted, `snapshot` uses the current value
+	of the graph ref when it exists.
+
+<object>::
+	Additional Git objects to record in the graph payload.
+
+
+PAYLOAD FORMAT
+--------------
+The initial payload format is line-oriented:
+
+------------
+graph v1
+kind snapshot
+head <object>
+parent <object>
+intent "<text>"
+object <object> "<name>"
+------------
+
+Strings are quoted with Git's C-style quoting rules.
+
+
+GIT
+---
+Part of the linkgit:git[1] suite

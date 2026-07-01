@@ -1,0 +1,5 @@
+ok self-hash sha256:0a897d43350a52c6f43088b9736d58af9557d4f374e161a30af9f3b0b425ab9e
+ok parent cccc685b27eb25ec0606c8b2aae8771ff77892ac
+ok artifact configs/config.txt sha256:47e1bd7afda7cdce4c6c64520d2c6e1f88a43c6acc417abb7064b7abebb1fc62
+ok artifact results/metrics.json sha256:e8d8297bb09ed6d4ef31875e2ea8dae634d41517c4dfc4e22019c915b004f94f
+fsck passed with 0 warning(s)

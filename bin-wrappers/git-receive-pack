@@ -1,0 +1,37 @@
+#!/bin/sh
+
+# wrap-for-bin.sh: Template for git executable wrapper scripts
+# to run test suite against sandbox, but with only bindir-installed
+# executables in PATH.  The Makefile copies this into various
+# files in bin-wrappers, substituting
+# /Users/ustad/O-git, /Users/ustad/O-git/templates/blt and /Users/ustad/O-git/git-receive-pack.
+
+GIT_EXEC_PATH='/Users/ustad/O-git'
+if test -n "$NO_SET_GIT_TEMPLATE_DIR"
+then
+	unset GIT_TEMPLATE_DIR
+else
+	GIT_TEMPLATE_DIR='/Users/ustad/O-git/templates/blt'
+	export GIT_TEMPLATE_DIR
+fi
+MERGE_TOOLS_DIR='/Users/ustad/O-git/mergetools'
+GITPERLLIB='/Users/ustad/O-git/perl/build/lib'"${GITPERLLIB:+:$GITPERLLIB}"
+GIT_TEXTDOMAINDIR='/Users/ustad/O-git/po/build/locale'
+PATH='/Users/ustad/O-git/bin-wrappers:'"$PATH"
+
+export MERGE_TOOLS_DIR GIT_EXEC_PATH GITPERLLIB PATH GIT_TEXTDOMAINDIR
+
+case "$GIT_DEBUGGER" in
+'')
+	exec "/Users/ustad/O-git/git-receive-pack" "$@"
+	;;
+1)
+	unset GIT_DEBUGGER
+	exec gdb --args "/Users/ustad/O-git/git-receive-pack" "$@"
+	;;
+*)
+	GIT_DEBUGGER_ARGS="$GIT_DEBUGGER"
+	unset GIT_DEBUGGER
+	exec ${GIT_DEBUGGER_ARGS} "/Users/ustad/O-git/git-receive-pack" "$@"
+	;;
+esac
