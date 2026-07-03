@@ -6,7 +6,7 @@ diffcore-rename.o: diffcore-rename.c git-compat-util.h compat/posix.h \
   diffcore.h object-file.h git-zlib.h compat/zlib-compat.h object.h \
   odb.h oidset.h khash.h oidmap.h thread-utils.h odb/source-loose.h \
   odb/source.h mem-pool.h oid-array.h progress.h gettext.h \
-  promisor-remote.h trace2.h
+  /opt/homebrew/opt/gettext/include/libintl.h promisor-remote.h trace2.h
 git-compat-util.h:
 compat/posix.h:
 compat/../sane-ctype.h:
@@ -45,5 +45,6 @@ mem-pool.h:
 oid-array.h:
 progress.h:
 gettext.h:
+/opt/homebrew/opt/gettext/include/libintl.h:
 promisor-remote.h:
 trace2.h:

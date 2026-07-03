@@ -4,7 +4,7 @@ test_description='git O-git graph payload plumbing'
 
 . ./test-lib.sh
 
-test_expect_success 'snapshot writes graph blob and updates graph ref' '
+test_expect_success 'snapshot writes graph object and updates graph ref' '
 	test_commit base &&
 	file_oid=$(git hash-object base.t) &&
 	graph=$(git O-git snapshot --intent "first graph" HEAD "$file_oid") &&
@@ -13,7 +13,14 @@ test_expect_success 'snapshot writes graph blob and updates graph ref' '
 	git O-git list >actual &&
 	test_cmp expect actual &&
 
-	echo blob >expect &&
+	echo 1 >expect &&
+	git config --get core.repositoryformatversion >actual &&
+	test_cmp expect actual &&
+	echo true >expect &&
+	git config --type=bool --get extensions.graphobjects >actual &&
+	test_cmp expect actual &&
+
+	echo graph >expect &&
 	git cat-file -t "$graph" >actual &&
 	test_cmp expect actual &&
 
@@ -42,6 +49,34 @@ test_expect_success 'snapshot --stdin stores exact payload' '
 	graph=$(git O-git snapshot --stdin <payload) &&
 	git O-git show "$graph" >actual &&
 	test_cmp payload actual
+'
+
+test_expect_success 'legacy blob graph payloads can still be shown' '
+	cat >legacy <<-\EOF &&
+	graph v1
+	kind legacy
+	EOF
+	legacy=$(git hash-object -w --stdin <legacy) &&
+	echo blob >expect &&
+	git cat-file -t "$legacy" >actual &&
+	test_cmp expect actual &&
+	git O-git show "$legacy" >actual &&
+	test_cmp legacy actual
+'
+
+test_expect_success 'hash-object accepts native graph objects' '
+	head_oid=$(git rev-parse HEAD) &&
+	cat >manual <<-EOF &&
+	graph v1
+	kind manual
+	head $head_oid
+	EOF
+	manual=$(git hash-object -t graph -w --stdin <manual) &&
+	echo graph >expect &&
+	git cat-file -t "$manual" >actual &&
+	test_cmp expect actual &&
+	git cat-file -p "$manual" >actual &&
+	test_cmp manual actual
 '
 
 test_expect_success 'snapshot --stdin --no-update-ref leaves graph ref untouched' '
@@ -73,9 +108,43 @@ test_expect_success 'custom graph refs are independent' '
 	test_cmp expect actual
 '
 
-test_expect_success 'show rejects non-graph blob object types' '
+test_expect_success 'show rejects non-graph object types' '
 	test_must_fail git O-git show HEAD 2>err &&
-	grep "not a blob" err
+	grep "not a graph" err
+'
+
+test_expect_success 'repack fsck and gc preserve graph chains' '
+	parent=$(git rev-parse refs/graphs/main) &&
+	tip=$(git O-git snapshot --intent packed-chain) &&
+
+	git repack -ad &&
+	git fsck --strict &&
+	git gc --prune=now &&
+
+	echo graph >expect &&
+	git cat-file -t "$tip" >actual &&
+	test_cmp expect actual &&
+	git cat-file -t "$parent" >actual &&
+	test_cmp expect actual &&
+	git O-git show "$tip" >payload &&
+	grep "^parent $parent$" payload
+'
+
+test_expect_success 'rev-list can filter graph objects' '
+	main=$(git rev-parse refs/graphs/main) &&
+	alt=$(git rev-parse refs/graphs/alt) &&
+	git rev-list --objects --all --filter=object:type=graph >actual &&
+	grep "^$main" actual &&
+	grep "^$alt" actual
+'
+
+test_expect_success 'fsck rejects malformed graph ref lines' '
+	bad=$(printf "graph v1\nparent nope\n" |
+		git hash-object -t graph -w --literally --stdin) &&
+	mkdir -p .git/refs/graphs &&
+	echo "$bad" >.git/refs/graphs/bad &&
+	test_must_fail git fsck --strict >out 2>err &&
+	grep "invalid graph payload" err
 '
 
 test_expect_success 'snapshot --stdin rejects mixed construction options' '

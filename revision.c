@@ -470,6 +470,14 @@ static struct commit *handle_commit(struct rev_info *revs,
 		add_pending_object_with_path(revs, object, name, mode, path);
 		return NULL;
 	}
+	if (object->type == OBJ_GRAPH) {
+		if (!revs->tree_objects && !revs->blob_objects && !revs->tag_objects)
+			return NULL;
+		if (flags & UNINTERESTING)
+			return NULL;
+		add_pending_object_with_path(revs, object, name, mode, path);
+		return NULL;
+	}
 	die("%s is unknown object", name);
 }
 

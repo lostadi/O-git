@@ -5,7 +5,8 @@ blame.o: blame.c git-compat-util.h compat/posix.h compat/../sane-ctype.h \
   repo-settings.h environment.h branch.h strbuf.h commit.h \
   add-interactive.h add-patch.h color.h odb.h oidset.h khash.h oidmap.h \
   thread-utils.h cache-tree.h tree.h tree-walk.h mergesort.h convert.h \
-  diff.h pathspec.h diffcore.h gettext.h hex.h hex-ll.h path.h \
+  diff.h pathspec.h diffcore.h gettext.h \
+  /opt/homebrew/opt/gettext/include/libintl.h hex.h hex-ll.h path.h \
   read-cache.h read-cache-ll.h statinfo.h revision.h grep.h userdiff.h \
   notes-cache.h notes.h pretty.h date.h commit-slab-decl.h decorate.h \
   ident.h list-objects-filter-options.h prio-queue.h strvec.h setup.h \
@@ -51,6 +52,7 @@ diff.h:
 pathspec.h:
 diffcore.h:
 gettext.h:
+/opt/homebrew/opt/gettext/include/libintl.h:
 hex.h:
 hex-ll.h:
 path.h:

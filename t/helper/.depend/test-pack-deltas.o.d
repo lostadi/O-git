@@ -6,9 +6,9 @@ t/helper/test-pack-deltas.o: t/helper/test-pack-deltas.c \
   hashmap.h string-list.h repo-settings.h environment.h branch.h hex.h \
   hex-ll.h pack.h object.h csum-file.h write-or-die.h pack-objects.h \
   odb.h oidset.h khash.h oidmap.h thread-utils.h packfile.h list.h \
-  odb/source-files.h odb/source.h parse-options.h gettext.h setup.h \
-  refs.h object-name.h strbuf.h commit.h add-interactive.h add-patch.h \
-  color.h
+  odb/source-files.h odb/source.h parse-options.h gettext.h \
+  /opt/homebrew/opt/gettext/include/libintl.h setup.h refs.h \
+  object-name.h strbuf.h commit.h add-interactive.h add-patch.h color.h
 t/helper/test-tool.h:
 git-compat-util.h:
 compat/posix.h:
@@ -49,6 +49,7 @@ odb/source-files.h:
 odb/source.h:
 parse-options.h:
 gettext.h:
+/opt/homebrew/opt/gettext/include/libintl.h:
 setup.h:
 refs.h:
 object-name.h:

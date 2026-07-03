@@ -609,6 +609,10 @@ static int prepare_filters_one(struct path_walk_info *info,
 		return 1;
 
 	case LOFC_OBJECT_TYPE:
+		if (options->object_type == OBJ_GRAPH) {
+			error(_("object:type=graph filter not supported by the path-walk API"));
+			return 0;
+		}
 		if (info) {
 			info->commits &= options->object_type == OBJ_COMMIT;
 			info->tags &= options->object_type == OBJ_TAG;

@@ -8,7 +8,8 @@ t/helper/test-ref-store.o: t/helper/test-ref-store.c t/helper/test-tool.h \
   oidset.h khash.h oidmap.h thread-utils.h path.h revision.h grep.h \
   userdiff.h notes-cache.h notes.h pretty.h date.h diff.h pathspec.h \
   commit-slab-decl.h decorate.h ident.h list-objects-filter-options.h \
-  gettext.h prio-queue.h strvec.h
+  gettext.h /opt/homebrew/opt/gettext/include/libintl.h prio-queue.h \
+  strvec.h
 t/helper/test-tool.h:
 git-compat-util.h:
 compat/posix.h:
@@ -60,5 +61,6 @@ decorate.h:
 ident.h:
 list-objects-filter-options.h:
 gettext.h:
+/opt/homebrew/opt/gettext/include/libintl.h:
 prio-queue.h:
 strvec.h:

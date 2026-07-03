@@ -7,7 +7,8 @@ fmt-merge-msg.o: fmt-merge-msg.c git-compat-util.h compat/posix.h \
   color.h odb.h oidset.h khash.h oidmap.h thread-utils.h diff.h \
   pathspec.h diff-merges.h hex.h hex-ll.h revision.h grep.h userdiff.h \
   notes-cache.h notes.h pretty.h date.h commit-slab-decl.h decorate.h \
-  ident.h list-objects-filter-options.h gettext.h prio-queue.h strvec.h \
+  ident.h list-objects-filter-options.h gettext.h \
+  /opt/homebrew/opt/gettext/include/libintl.h prio-queue.h strvec.h \
   tag.h fmt-merge-msg.h commit-reach.h commit-slab.h commit-slab-impl.h \
   gpg-interface.h wildmatch.h
 git-compat-util.h:
@@ -60,6 +61,7 @@ decorate.h:
 ident.h:
 list-objects-filter-options.h:
 gettext.h:
+/opt/homebrew/opt/gettext/include/libintl.h:
 prio-queue.h:
 strvec.h:
 tag.h:

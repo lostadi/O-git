@@ -4,8 +4,9 @@ builtin/remote-fd.o: builtin/remote-fd.c builtin.h git-compat-util.h \
   string-list.h repo-settings.h environment.h branch.h transport.h \
   run-command.h thread-utils.h strvec.h remote.h hash.h sha1dc_git.h \
   sha1dc/sha1.h sha256/block/sha256.h refspec.h \
-  list-objects-filter-options.h gettext.h object.h strbuf.h connect.h \
-  protocol.h
+  list-objects-filter-options.h gettext.h \
+  /opt/homebrew/opt/gettext/include/libintl.h object.h strbuf.h \
+  connect.h protocol.h
 builtin.h:
 git-compat-util.h:
 compat/posix.h:
@@ -33,6 +34,7 @@ sha256/block/sha256.h:
 refspec.h:
 list-objects-filter-options.h:
 gettext.h:
+/opt/homebrew/opt/gettext/include/libintl.h:
 object.h:
 strbuf.h:
 connect.h:

@@ -5,7 +5,8 @@ refs/files-backend.o: refs/files-backend.c refs/../git-compat-util.h \
   refs/../hashmap.h refs/../string-list.h refs/../repository.h \
   refs/../strmap.h refs/../repo-settings.h refs/../environment.h \
   refs/../branch.h refs/../parse.h refs/../copy.h refs/../gettext.h \
-  refs/../hash.h refs/../sha1dc_git.h refs/../sha1dc/sha1.h \
+  /opt/homebrew/opt/gettext/include/libintl.h refs/../hash.h \
+  refs/../sha1dc_git.h refs/../sha1dc/sha1.h \
   refs/../sha256/block/sha256.h refs/../hex.h refs/../hex-ll.h \
   refs/../fsck.h refs/../object.h refs/../oidset.h refs/../khash.h \
   refs/../refs.h refs/../object-name.h refs/../strbuf.h refs/../commit.h \
@@ -40,6 +41,7 @@ refs/../branch.h:
 refs/../parse.h:
 refs/../copy.h:
 refs/../gettext.h:
+/opt/homebrew/opt/gettext/include/libintl.h:
 refs/../hash.h:
 refs/../sha1dc_git.h:
 refs/../sha1dc/sha1.h:

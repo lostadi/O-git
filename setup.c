@@ -710,6 +710,9 @@ static enum extension_result handle_extension(const char *var,
 	} else if (!strcmp(ext, "relativeworktrees")) {
 		data->relative_worktrees = git_config_bool(var, value);
 		return EXTENSION_OK;
+	} else if (!strcmp(ext, "graphobjects")) {
+		data->graph_objects = git_config_bool(var, value);
+		return EXTENSION_OK;
 	} else if (!strcmp(ext, "submodulepathconfig")) {
 		data->submodule_path_cfg = git_config_bool(var, value);
 		return EXTENSION_OK;
@@ -1778,6 +1781,8 @@ int apply_repository_format(struct repository *repo,
 		format->submodule_path_cfg;
 	repo->repository_format_relative_worktrees =
 		format->relative_worktrees;
+	repo->repository_format_graph_objects =
+		format->graph_objects;
 	repo->repository_format_partial_clone =
 		xstrdup_or_null(format->partial_clone);
 	repo->repository_format_precious_objects =

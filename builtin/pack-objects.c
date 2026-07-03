@@ -1887,6 +1887,9 @@ static int add_object_entry(const struct object_id *oid, enum object_type type,
 		return 0;
 	}
 
+	if (type == OBJ_GRAPH)
+		write_bitmap_index = 0;
+
 	create_object_entry(oid, type, pack_name_hash_fn(name),
 			    exclude, name && no_try_delta(name),
 			    found_pack, found_offset);
@@ -2292,7 +2295,7 @@ static void check_object(struct object_entry *entry, uint32_t object_index)
 			oe_set_type(entry, entry->in_pack_type);
 			SET_SIZE(entry, in_pack_size);
 			entry->in_pack_header_size = used;
-			if (oe_type(entry) < OBJ_COMMIT || oe_type(entry) > OBJ_BLOB)
+			if (oe_type(entry) < OBJ_COMMIT || oe_type(entry) > OBJ_GRAPH)
 				goto give_up;
 			unuse_pack(&w_curs);
 			return;

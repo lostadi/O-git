@@ -2005,6 +2005,8 @@ static int filter_bitmap(struct bitmap_index *bitmap_git,
 	}
 
 	if (filter->choice == LOFC_OBJECT_TYPE) {
+		if (filter->object_type > OBJ_TAG)
+			return -1;
 		if (bitmap_git)
 			filter_bitmap_object_type(bitmap_git, tip_objects,
 						  to_filter,

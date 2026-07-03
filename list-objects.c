@@ -7,6 +7,7 @@
 #include "hex.h"
 #include "tree.h"
 #include "blob.h"
+#include "graph-object.h"
 #include "diff.h"
 #include "tree-walk.h"
 #include "revision.h"
@@ -96,6 +97,11 @@ static void process_tree(struct traversal_context *ctx,
 			 struct tree *tree,
 			 struct strbuf *base,
 			 const char *name);
+static void process_graph(struct traversal_context *ctx,
+			  struct graph *graph,
+			  const char *name);
+static void process_graph_commit(struct traversal_context *ctx,
+				 struct commit *commit);
 
 static void process_tree_contents(struct traversal_context *ctx,
 				  struct tree *tree,
@@ -233,6 +239,112 @@ static void process_tag(struct traversal_context *ctx,
 		show_object(ctx, &tag->object, name);
 }
 
+static void process_graph_ref(struct traversal_context *ctx,
+			      const struct object_id *oid)
+{
+	struct object *obj = parse_object(ctx->revs->repo, oid);
+	struct strbuf base = STRBUF_INIT;
+
+	if (!obj) {
+		if (ctx->revs->ignore_missing_links)
+			return;
+		die("bad graph link %s", oid_to_hex(oid));
+	}
+
+	obj->flags |= NOT_USER_GIVEN;
+	if (obj->flags & (UNINTERESTING | SEEN))
+		return;
+	if (obj->type == OBJ_GRAPH) {
+		process_graph(ctx, (struct graph *)obj, "");
+	} else if (obj->type == OBJ_COMMIT) {
+		process_graph_commit(ctx, (struct commit *)obj);
+	} else if (obj->type == OBJ_TAG) {
+		process_tag(ctx, (struct tag *)obj, "");
+	} else if (obj->type == OBJ_TREE) {
+		ctx->depth = 0;
+		process_tree(ctx, (struct tree *)obj, &base, "");
+	} else if (obj->type == OBJ_BLOB) {
+		process_blob(ctx, (struct blob *)obj, &base, "");
+	} else {
+		show_object(ctx, obj, "");
+		obj->flags |= SEEN;
+	}
+
+	strbuf_release(&base);
+}
+
+static void process_graph_commit(struct traversal_context *ctx,
+				 struct commit *commit)
+{
+	struct object *obj = &commit->object;
+	struct commit_list *parents;
+	enum list_objects_filter_result r;
+
+	if (obj->flags & (UNINTERESTING | SEEN))
+		return;
+	if (repo_parse_commit_gently(ctx->revs->repo, commit, 1)) {
+		if (ctx->revs->ignore_missing_links)
+			return;
+		die("bad graph commit %s", oid_to_hex(&obj->oid));
+	}
+
+	r = list_objects_filter__filter_object(ctx->revs->repo, LOFS_COMMIT,
+					       obj, NULL, NULL, ctx->filter);
+	if (r & LOFR_MARK_SEEN)
+		obj->flags |= SEEN;
+	if (r & LOFR_DO_SHOW)
+		show_commit(ctx, commit);
+
+	if (ctx->revs->tree_objects) {
+		struct tree *tree = repo_get_commit_tree(ctx->revs->repo, commit);
+
+		if (tree) {
+			struct strbuf base = STRBUF_INIT;
+
+			tree->object.flags |= NOT_USER_GIVEN;
+			ctx->depth = 0;
+			process_tree(ctx, tree, &base, "");
+			strbuf_release(&base);
+		} else if (commit->object.parsed) {
+			die(_("unable to load root tree for commit %s"),
+			    oid_to_hex(&commit->object.oid));
+		}
+	}
+
+	for (parents = commit->parents; parents; parents = parents->next) {
+		parents->item->object.flags |= NOT_USER_GIVEN;
+		process_graph_commit(ctx, parents->item);
+	}
+}
+
+static void process_graph(struct traversal_context *ctx,
+			  struct graph *graph,
+			  const char *name)
+{
+	struct object *obj = &graph->object;
+	enum list_objects_filter_result r;
+
+	if (!obj)
+		die("bad graph object");
+	if (obj->flags & (UNINTERESTING | SEEN))
+		return;
+	if (parse_graph(ctx->revs->repo, graph)) {
+		if (ctx->revs->ignore_missing_links)
+			return;
+		die("bad graph object %s", oid_to_hex(&obj->oid));
+	}
+
+	r = list_objects_filter__filter_object(ctx->revs->repo, LOFS_GRAPH,
+					       obj, NULL, NULL, ctx->filter);
+	if (r & LOFR_MARK_SEEN)
+		obj->flags |= SEEN;
+	if (r & LOFR_DO_SHOW)
+		show_object(ctx, obj, name);
+
+	for (size_t i = 0; i < graph->refs.nr; i++)
+		process_graph_ref(ctx, &graph->refs.oid[i]);
+}
+
 static void mark_edge_parents_uninteresting(struct commit *commit,
 					    struct rev_info *revs,
 					    show_edge_fn show_edge)
@@ -366,6 +478,10 @@ static void traverse_non_commits(struct traversal_context *ctx,
 		}
 		if (obj->type == OBJ_BLOB) {
 			process_blob(ctx, (struct blob *)obj, base, path);
+			continue;
+		}
+		if (obj->type == OBJ_GRAPH) {
+			process_graph(ctx, (struct graph *)obj, name);
 			continue;
 		}
 		die("unknown pending object %s (%s)",

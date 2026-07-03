@@ -4,7 +4,8 @@ builtin/repo.o: builtin/repo.c builtin.h git-compat-util.h compat/posix.h \
   repo-settings.h environment.h branch.h commit.h object.h hash.h \
   sha1dc_git.h sha1dc/sha1.h sha256/block/sha256.h add-interactive.h \
   add-patch.h color.h hex.h hex-ll.h odb.h oidset.h khash.h oidmap.h \
-  thread-utils.h parse-options.h gettext.h path-walk.h progress.h \
+  thread-utils.h parse-options.h gettext.h \
+  /opt/homebrew/opt/gettext/include/libintl.h path-walk.h progress.h \
   quote.h ref-filter.h oid-array.h strvec.h commit-reach.h commit-slab.h \
   commit-slab-decl.h commit-slab-impl.h refs.h object-name.h strbuf.h \
   revision.h grep.h userdiff.h notes-cache.h notes.h pretty.h date.h \
@@ -44,6 +45,7 @@ oidmap.h:
 thread-utils.h:
 parse-options.h:
 gettext.h:
+/opt/homebrew/opt/gettext/include/libintl.h:
 path-walk.h:
 progress.h:
 quote.h:

@@ -4,7 +4,8 @@ t/helper/test-path-walk.o: t/helper/test-path-walk.c t/helper/test-tool.h \
   hash.h sha1dc_git.h sha1dc/sha1.h sha256/block/sha256.h repository.h \
   strmap.h hashmap.h string-list.h repo-settings.h environment.h \
   branch.h pathspec.h statinfo.h strbuf.h hex.h hex-ll.h \
-  list-objects-filter-options.h gettext.h object.h object-name.h \
+  list-objects-filter-options.h gettext.h \
+  /opt/homebrew/opt/gettext/include/libintl.h object.h object-name.h \
   pretty.h date.h color.h revision.h commit.h add-interactive.h \
   add-patch.h grep.h thread-utils.h userdiff.h notes-cache.h notes.h \
   oidset.h khash.h diff.h commit-slab-decl.h decorate.h ident.h \
@@ -37,6 +38,7 @@ hex.h:
 hex-ll.h:
 list-objects-filter-options.h:
 gettext.h:
+/opt/homebrew/opt/gettext/include/libintl.h:
 object.h:
 object-name.h:
 pretty.h:

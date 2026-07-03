@@ -7,6 +7,7 @@
 #include "commit.h"
 #include "blob.h"
 #include "diff.h"
+#include "graph-object.h"
 #include "revision.h"
 #include "reachable.h"
 #include "cache-tree.h"
@@ -221,6 +222,9 @@ static int add_recent_object(const struct object_id *oid,
 		break;
 	case OBJ_BLOB:
 		obj = (struct object *)lookup_blob(the_repository, oid);
+		break;
+	case OBJ_GRAPH:
+		obj = (struct object *)lookup_graph(the_repository, oid);
 		break;
 	default:
 		die("unknown object type for %s: %s",

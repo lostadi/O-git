@@ -7,7 +7,8 @@ refs/packed-backend.o: refs/packed-backend.c refs/../git-compat-util.h \
   refs/../parse.h refs/../dir.h refs/../hash.h refs/../sha1dc_git.h \
   refs/../sha1dc/sha1.h refs/../sha256/block/sha256.h refs/../pathspec.h \
   refs/../statinfo.h refs/../strbuf.h refs/../fsck.h refs/../object.h \
-  refs/../oidset.h refs/../khash.h refs/../gettext.h refs/../hex.h \
+  refs/../oidset.h refs/../khash.h refs/../gettext.h \
+  /opt/homebrew/opt/gettext/include/libintl.h refs/../hex.h \
   refs/../hex-ll.h refs/../refs.h refs/../object-name.h refs/../commit.h \
   refs/../add-interactive.h refs/../add-patch.h refs/../color.h \
   refs/refs-internal.h refs.h iterator.h string-list.h \
@@ -43,6 +44,7 @@ refs/../object.h:
 refs/../oidset.h:
 refs/../khash.h:
 refs/../gettext.h:
+/opt/homebrew/opt/gettext/include/libintl.h:
 refs/../hex.h:
 refs/../hex-ll.h:
 refs/../refs.h:

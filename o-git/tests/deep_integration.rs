@@ -110,7 +110,7 @@ fn rust_frontend_persists_through_git_o_git() {
     assert!(!root.join("O-git.lock").exists());
     assert_eq!(
         run_ok(&git, ["-C", &root_s, "cat-file", "-t", &first]),
-        "blob"
+        "graph"
     );
     assert_eq!(
         run_ok(&git, ["-C", &root_s, "O-git", "list"]),
@@ -146,7 +146,7 @@ fn rust_frontend_persists_through_git_o_git() {
     );
     assert_eq!(
         run_ok(&git, ["-C", &root_s, "cat-file", "-t", &second]),
-        "blob"
+        "graph"
     );
 
     let second_payload = run_ok(&git, ["-C", &root_s, "O-git", "show", &second]);

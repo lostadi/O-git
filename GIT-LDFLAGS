@@ -1,1 +1,1 @@
-  -Wl,-no_warn_duplicate_libraries -framework CoreServices -L/opt/homebrew/opt/gettext/lib
+   -Wl,-no_warn_duplicate_libraries -framework CoreServices -L/opt/homebrew/opt/gettext/lib

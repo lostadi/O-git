@@ -2,7 +2,8 @@ builtin/pack-objects.o: builtin/pack-objects.c builtin.h \
   git-compat-util.h compat/posix.h compat/../sane-ctype.h \
   compat/precompose_utf8.h compat/bswap.h wrapper.h banned.h \
   repository.h strmap.h hashmap.h string-list.h repo-settings.h \
-  environment.h branch.h gettext.h hex.h hash.h sha1dc_git.h \
+  environment.h branch.h gettext.h \
+  /opt/homebrew/opt/gettext/include/libintl.h hex.h hash.h sha1dc_git.h \
   sha1dc/sha1.h sha256/block/sha256.h hex-ll.h config.h parse.h attr.h \
   object.h commit.h add-interactive.h add-patch.h color.h tag.h delta.h \
   pack.h csum-file.h write-or-die.h pack-revindex.h tree-walk.h diff.h \
@@ -32,6 +33,7 @@ repo-settings.h:
 environment.h:
 branch.h:
 gettext.h:
+/opt/homebrew/opt/gettext/include/libintl.h:
 hex.h:
 hash.h:
 sha1dc_git.h:

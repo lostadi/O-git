@@ -12,6 +12,7 @@
 #include "tree.h"
 #include "commit.h"
 #include "tag.h"
+#include "graph-object.h"
 #include "alloc.h"
 #include "commit-graph.h"
 
@@ -32,6 +33,7 @@ static const char *object_type_strings[] = {
 	"tree",		/* OBJ_TREE = 2 */
 	"blob",		/* OBJ_BLOB = 3 */
 	"tag",		/* OBJ_TAG = 4 */
+	"graph",	/* OBJ_GRAPH = 5 */
 };
 
 const char *type_name(unsigned int type)
@@ -203,6 +205,8 @@ struct object *lookup_object_by_type(struct repository *r,
 		return (struct object *)lookup_tag(r, oid);
 	case OBJ_BLOB:
 		return (struct object *)lookup_blob(r, oid);
+	case OBJ_GRAPH:
+		return (struct object *)lookup_graph(r, oid);
 	default:
 		BUG("unknown object type %d", type);
 	}
@@ -300,6 +304,13 @@ struct object *parse_object_buffer(struct repository *r, const struct object_id 
 			if (parse_tag_buffer(r, tag, buffer, size))
 			       return NULL;
 			obj = &tag->object;
+		}
+	} else if (type == OBJ_GRAPH) {
+		struct graph *graph = lookup_graph(r, oid);
+		if (graph) {
+			if (parse_graph_buffer_lenient(r, graph, buffer, size))
+				return NULL;
+			obj = &graph->object;
 		}
 	} else {
 		warning(_("object %s has unknown type id %d"), oid_to_hex(oid), type);
@@ -603,6 +614,8 @@ void parsed_object_pool_clear(struct parsed_object_pool *o)
 			release_commit_memory(o, (struct commit*)obj);
 		else if (obj->type == OBJ_TAG)
 			release_tag_memory((struct tag*)obj);
+		else if (obj->type == OBJ_GRAPH)
+			release_graph_memory((struct graph *)obj);
 	}
 
 	FREE_AND_NULL(o->obj_hash);

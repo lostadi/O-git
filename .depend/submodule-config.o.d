@@ -3,9 +3,10 @@ submodule-config.o: submodule-config.c git-compat-util.h compat/posix.h \
   wrapper.h banned.h dir.h hash.h sha1dc_git.h sha1dc/sha1.h \
   sha256/block/sha256.h repository.h strmap.h hashmap.h string-list.h \
   repo-settings.h environment.h branch.h pathspec.h statinfo.h strbuf.h \
-  gettext.h hex.h hex-ll.h path.h config.h parse.h submodule-config.h \
-  submodule.h tree-walk.h object-name.h object.h odb.h oidset.h khash.h \
-  oidmap.h thread-utils.h odb/source.h parse-options.h url.h urlmatch.h
+  gettext.h /opt/homebrew/opt/gettext/include/libintl.h hex.h hex-ll.h \
+  path.h config.h parse.h submodule-config.h submodule.h tree-walk.h \
+  object-name.h object.h odb.h oidset.h khash.h oidmap.h thread-utils.h \
+  odb/source.h parse-options.h url.h urlmatch.h
 git-compat-util.h:
 compat/posix.h:
 compat/../sane-ctype.h:
@@ -29,6 +30,7 @@ pathspec.h:
 statinfo.h:
 strbuf.h:
 gettext.h:
+/opt/homebrew/opt/gettext/include/libintl.h:
 hex.h:
 hex-ll.h:
 path.h:

@@ -10,7 +10,8 @@ log-tree.o: log-tree.c git-compat-util.h compat/posix.h \
   odb/source-loose.h odb/source.h tmp-objdir.h tag.h graph.h log-tree.h \
   merge-ort.h reflog-walk.h refs.h replace-object.h revision.h grep.h \
   userdiff.h notes-cache.h notes.h pretty.h date.h decorate.h ident.h \
-  list-objects-filter-options.h gettext.h prio-queue.h strvec.h \
+  list-objects-filter-options.h gettext.h \
+  /opt/homebrew/opt/gettext/include/libintl.h prio-queue.h strvec.h \
   gpg-interface.h sequencer.h wt-status.h remote.h refspec.h line-log.h \
   help.h range-diff.h tree.h wildmatch.h write-or-die.h pager.h
 git-compat-util.h:
@@ -78,6 +79,7 @@ decorate.h:
 ident.h:
 list-objects-filter-options.h:
 gettext.h:
+/opt/homebrew/opt/gettext/include/libintl.h:
 prio-queue.h:
 strvec.h:
 gpg-interface.h:

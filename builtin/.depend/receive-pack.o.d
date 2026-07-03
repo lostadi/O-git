@@ -6,7 +6,8 @@ builtin/receive-pack.o: builtin/receive-pack.c builtin.h \
   sha1dc/sha1.h sha256/block/sha256.h add-interactive.h add-patch.h \
   color.h commit-reach.h commit-slab.h commit-slab-decl.h \
   commit-slab-impl.h config.h parse.h connect.h protocol.h connected.h \
-  exec-cmd.h fsck.h oidset.h khash.h gettext.h gpg-interface.h hex.h \
+  exec-cmd.h fsck.h oidset.h khash.h gettext.h \
+  /opt/homebrew/opt/gettext/include/libintl.h gpg-interface.h hex.h \
   hex-ll.h hook.h run-command.h thread-utils.h strvec.h lockfile.h \
   tempfile.h list.h strbuf.h object-file.h git-zlib.h \
   compat/zlib-compat.h odb.h oidmap.h odb/source-loose.h odb/source.h \
@@ -53,6 +54,7 @@ fsck.h:
 oidset.h:
 khash.h:
 gettext.h:
+/opt/homebrew/opt/gettext/include/libintl.h:
 gpg-interface.h:
 hex.h:
 hex-ll.h:

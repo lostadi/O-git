@@ -563,6 +563,7 @@ static void unpack_one(unsigned nr)
 	case OBJ_COMMIT:
 	case OBJ_TREE:
 	case OBJ_TAG:
+	case OBJ_GRAPH:
 		unpack_non_delta_entry(type, size, nr);
 		return;
 	case OBJ_REF_DELTA:

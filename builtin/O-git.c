@@ -1,12 +1,15 @@
 #define USE_THE_REPOSITORY_VARIABLE
 #include "builtin.h"
+#include "config.h"
 #include "gettext.h"
+#include "graph-object.h"
 #include "hex.h"
 #include "object-name.h"
 #include "odb.h"
 #include "parse-options.h"
 #include "quote.h"
 #include "refs.h"
+#include "repository.h"
 #include "strbuf.h"
 
 static const char * const o_git_usage[] = {
@@ -49,6 +52,13 @@ static int read_graph_ref(struct repository *repo, const char *refname,
 			  struct object_id *oid)
 {
 	return refs_read_ref(get_main_ref_store(repo), refname, oid);
+}
+
+static void enable_graph_object_extension(struct repository *repo)
+{
+	if (upgrade_repository_format(repo, 1) < 0)
+		die(_("unable to upgrade repository format for graph objects"));
+	repo_config_set(repo, "extensions.graphobjects", "true");
 }
 
 static int cmd_o_git_snapshot(int argc, const char **argv,
@@ -123,8 +133,9 @@ static int cmd_o_git_snapshot(int argc, const char **argv,
 	}
 
 write_payload:
+	enable_graph_object_extension(repo);
 	if (odb_write_object(repo->objects, payload.buf, payload.len,
-			     OBJ_BLOB, &graph_oid) < 0)
+			     OBJ_GRAPH, &graph_oid) < 0)
 		die(_("unable to write graph payload"));
 
 	if (update_ref &&
@@ -168,8 +179,9 @@ static int cmd_o_git_show(int argc, const char **argv,
 	buf = odb_read_object(repo->objects, &graph_oid, &type, &size);
 	if (!buf)
 		die(_("unable to read graph object %s"), oid_to_hex(&graph_oid));
-	if (type != OBJ_BLOB)
-		die(_("graph object %s is a %s, not a blob"),
+	if (type != OBJ_GRAPH &&
+	    !(type == OBJ_BLOB && is_o_git_graph_payload(buf, size)))
+		die(_("graph object %s is a %s, not a graph"),
 		    oid_to_hex(&graph_oid), type_name(type));
 
 	fwrite(buf, 1, size, stdout);

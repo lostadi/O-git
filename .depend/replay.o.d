@@ -7,8 +7,8 @@ replay.o: replay.c git-compat-util.h compat/posix.h \
   replay.h revision.h grep.h thread-utils.h userdiff.h notes-cache.h \
   notes.h oidset.h khash.h pretty.h date.h diff.h pathspec.h \
   commit-slab-decl.h decorate.h ident.h list-objects-filter-options.h \
-  gettext.h prio-queue.h strvec.h sequencer.h wt-status.h remote.h \
-  refspec.h tree.h
+  gettext.h /opt/homebrew/opt/gettext/include/libintl.h prio-queue.h \
+  strvec.h sequencer.h wt-status.h remote.h refspec.h tree.h
 git-compat-util.h:
 compat/posix.h:
 compat/../sane-ctype.h:
@@ -56,6 +56,7 @@ decorate.h:
 ident.h:
 list-objects-filter-options.h:
 gettext.h:
+/opt/homebrew/opt/gettext/include/libintl.h:
 prio-queue.h:
 strvec.h:
 sequencer.h:

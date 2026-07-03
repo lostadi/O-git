@@ -11,6 +11,7 @@
 #include "blob.h"
 #include "tree.h"
 #include "tree-walk.h"
+#include "graph-object.h"
 #include "commit.h"
 #include "tag.h"
 #include "fsck.h"
@@ -479,6 +480,33 @@ static int fsck_walk_tag(struct tag *tag, void *data, struct fsck_options *optio
 	return options->walk(tag->tagged, OBJ_ANY, data, options);
 }
 
+static int fsck_walk_graph(struct graph *graph, void *data,
+			   struct fsck_options *options)
+{
+	const char *name = fsck_get_object_name(options, &graph->object.oid);
+	int res = 0;
+
+	if (parse_graph(options->repo, graph))
+		return -1;
+
+	for (size_t i = 0; i < graph->refs.nr; i++) {
+		struct object *obj;
+		int result;
+
+		obj = lookup_unknown_object(options->repo, &graph->refs.oid[i]);
+		if (name)
+			fsck_put_object_name(options, &graph->refs.oid[i],
+					     "%s", name);
+		result = options->walk(obj, OBJ_ANY, data, options);
+		if (result < 0)
+			return result;
+		if (!res)
+			res = result;
+	}
+
+	return res;
+}
+
 int fsck_walk(struct object *obj, void *data, struct fsck_options *options)
 {
 	if (!obj)
@@ -496,6 +524,8 @@ int fsck_walk(struct object *obj, void *data, struct fsck_options *options)
 		return fsck_walk_commit((struct commit *)obj, data, options);
 	case OBJ_TAG:
 		return fsck_walk_tag((struct tag *)obj, data, options);
+	case OBJ_GRAPH:
+		return fsck_walk_graph((struct graph *)obj, data, options);
 	default:
 		error("Unknown object type for %s",
 		      fsck_describe_object(options, &obj->oid));
@@ -1251,6 +1281,21 @@ static int fsck_blob(const struct object_id *oid, const char *buf,
 	return ret;
 }
 
+static int fsck_graph(const struct object_id *oid, const void *data,
+		      unsigned long size, struct fsck_options *options)
+{
+	struct graph graph = { 0 };
+	int ret = 0;
+
+	graph.object.type = OBJ_GRAPH;
+	oidcpy(&graph.object.oid, oid);
+	if (parse_graph_buffer(options->repo, &graph, data, size))
+		ret = report(options, oid, OBJ_GRAPH, FSCK_MSG_BAD_OBJECT_SHA1,
+			     "invalid graph payload");
+	release_graph_memory(&graph);
+	return ret;
+}
+
 int fsck_object(struct object *obj, void *data, unsigned long size,
 	struct fsck_options *options)
 {
@@ -1272,6 +1317,8 @@ int fsck_buffer(const struct object_id *oid, enum object_type type,
 		return fsck_commit(oid, data, size, options);
 	if (type == OBJ_TAG)
 		return fsck_tag(oid, data, size, options);
+	if (type == OBJ_GRAPH)
+		return fsck_graph(oid, data, size, options);
 
 	return report(options, oid, type,
 		      FSCK_MSG_UNKNOWN_TYPE,

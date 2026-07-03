@@ -5,7 +5,8 @@ builtin/commit.o: builtin/commit.c builtin.h git-compat-util.h \
   parse.h lockfile.h tempfile.h list.h strbuf.h cache-tree.h tree.h \
   object.h hash.h sha1dc_git.h sha1dc/sha1.h sha256/block/sha256.h \
   tree-walk.h color.h dir.h pathspec.h statinfo.h editor.h diff.h \
-  commit.h add-interactive.h add-patch.h gettext.h revision.h grep.h \
+  commit.h add-interactive.h add-patch.h gettext.h \
+  /opt/homebrew/opt/gettext/include/libintl.h revision.h grep.h \
   thread-utils.h userdiff.h notes-cache.h notes.h object-name.h oidset.h \
   khash.h pretty.h date.h commit-slab-decl.h decorate.h ident.h \
   list-objects-filter-options.h prio-queue.h strvec.h wt-status.h \
@@ -54,6 +55,7 @@ commit.h:
 add-interactive.h:
 add-patch.h:
 gettext.h:
+/opt/homebrew/opt/gettext/include/libintl.h:
 revision.h:
 grep.h:
 thread-utils.h:

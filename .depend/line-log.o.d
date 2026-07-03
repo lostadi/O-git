@@ -7,7 +7,8 @@ line-log.o: line-log.c git-compat-util.h compat/posix.h \
   repo-settings.h environment.h branch.h revision.h grep.h \
   thread-utils.h userdiff.h notes-cache.h notes.h object-name.h oidset.h \
   khash.h pretty.h date.h commit-slab-decl.h ident.h \
-  list-objects-filter-options.h gettext.h prio-queue.h strvec.h \
+  list-objects-filter-options.h gettext.h \
+  /opt/homebrew/opt/gettext/include/libintl.h prio-queue.h strvec.h \
   xdiff-interface.h xdiff/xdiff.h line-log.h setup.h refs.h bloom.h \
   tree-walk.h
 git-compat-util.h:
@@ -58,6 +59,7 @@ commit-slab-decl.h:
 ident.h:
 list-objects-filter-options.h:
 gettext.h:
+/opt/homebrew/opt/gettext/include/libintl.h:
 prio-queue.h:
 strvec.h:
 xdiff-interface.h:

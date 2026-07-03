@@ -3,11 +3,12 @@ builtin/replay.o: builtin/replay.c git-compat-util.h compat/posix.h \
   wrapper.h banned.h builtin.h repository.h strmap.h hashmap.h \
   string-list.h repo-settings.h environment.h branch.h config.h parse.h \
   hex.h hash.h sha1dc_git.h sha1dc/sha1.h sha256/block/sha256.h hex-ll.h \
-  object-name.h object.h strbuf.h parse-options.h gettext.h refs.h \
-  commit.h add-interactive.h add-patch.h color.h replay.h revision.h \
-  grep.h thread-utils.h userdiff.h notes-cache.h notes.h oidset.h \
-  khash.h pretty.h date.h diff.h pathspec.h commit-slab-decl.h \
-  decorate.h ident.h list-objects-filter-options.h prio-queue.h strvec.h
+  object-name.h object.h strbuf.h parse-options.h gettext.h \
+  /opt/homebrew/opt/gettext/include/libintl.h refs.h commit.h \
+  add-interactive.h add-patch.h color.h replay.h revision.h grep.h \
+  thread-utils.h userdiff.h notes-cache.h notes.h oidset.h khash.h \
+  pretty.h date.h diff.h pathspec.h commit-slab-decl.h decorate.h \
+  ident.h list-objects-filter-options.h prio-queue.h strvec.h
 git-compat-util.h:
 compat/posix.h:
 compat/../sane-ctype.h:
@@ -36,6 +37,7 @@ object.h:
 strbuf.h:
 parse-options.h:
 gettext.h:
+/opt/homebrew/opt/gettext/include/libintl.h:
 refs.h:
 commit.h:
 add-interactive.h:

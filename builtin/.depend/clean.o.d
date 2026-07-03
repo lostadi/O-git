@@ -4,9 +4,9 @@ builtin/clean.o: builtin/clean.c builtin.h git-compat-util.h \
   string-list.h repo-settings.h environment.h branch.h abspath.h \
   config.h parse.h dir.h hash.h sha1dc_git.h sha1dc/sha1.h \
   sha256/block/sha256.h pathspec.h statinfo.h strbuf.h gettext.h \
-  parse-options.h path.h read-cache-ll.h setup.h refs.h object-name.h \
-  object.h commit.h add-interactive.h add-patch.h color.h quote.h \
-  column.h help.h prompt.h
+  /opt/homebrew/opt/gettext/include/libintl.h parse-options.h path.h \
+  read-cache-ll.h setup.h refs.h object-name.h object.h commit.h \
+  add-interactive.h add-patch.h color.h quote.h column.h help.h prompt.h
 builtin.h:
 git-compat-util.h:
 compat/posix.h:
@@ -34,6 +34,7 @@ pathspec.h:
 statinfo.h:
 strbuf.h:
 gettext.h:
+/opt/homebrew/opt/gettext/include/libintl.h:
 parse-options.h:
 path.h:
 read-cache-ll.h:

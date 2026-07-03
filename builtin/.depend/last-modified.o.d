@@ -7,7 +7,8 @@ builtin/last-modified.o: builtin/last-modified.c git-compat-util.h \
   thread-utils.h commit-slab.h commit-slab-decl.h commit-slab-impl.h \
   commit.h add-interactive.h add-patch.h color.h config.h parse.h diff.h \
   pathspec.h strbuf.h diffcore.h ewah/ewok.h hex.h hex-ll.h \
-  object-name.h parse-options.h gettext.h prio-queue.h quote.h \
+  object-name.h parse-options.h gettext.h \
+  /opt/homebrew/opt/gettext/include/libintl.h prio-queue.h quote.h \
   revision.h grep.h userdiff.h notes-cache.h notes.h pretty.h date.h \
   decorate.h ident.h list-objects-filter-options.h strvec.h
 git-compat-util.h:
@@ -56,6 +57,7 @@ hex-ll.h:
 object-name.h:
 parse-options.h:
 gettext.h:
+/opt/homebrew/opt/gettext/include/libintl.h:
 prio-queue.h:
 quote.h:
 revision.h:

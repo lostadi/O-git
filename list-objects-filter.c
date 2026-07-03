@@ -87,6 +87,11 @@ static enum list_objects_filter_result filter_blobs_none(
 		/* always include all tag objects */
 		return LOFR_MARK_SEEN | LOFR_DO_SHOW;
 
+	case LOFS_GRAPH:
+		assert(obj->type == OBJ_GRAPH);
+		/* always include all graph objects */
+		return LOFR_MARK_SEEN | LOFR_DO_SHOW;
+
 	case LOFS_COMMIT:
 		assert(obj->type == OBJ_COMMIT);
 		/* always include all commit objects */
@@ -186,6 +191,11 @@ static enum list_objects_filter_result filter_trees_depth(
 	case LOFS_TAG:
 		assert(obj->type == OBJ_TAG);
 		/* always include all tag objects */
+		return LOFR_MARK_SEEN | LOFR_DO_SHOW;
+
+	case LOFS_GRAPH:
+		assert(obj->type == OBJ_GRAPH);
+		/* always include all graph objects */
 		return LOFR_MARK_SEEN | LOFR_DO_SHOW;
 
 	case LOFS_COMMIT:
@@ -290,6 +300,11 @@ static enum list_objects_filter_result filter_blobs_limit(
 	case LOFS_TAG:
 		assert(obj->type == OBJ_TAG);
 		/* always include all tag objects */
+		return LOFR_MARK_SEEN | LOFR_DO_SHOW;
+
+	case LOFS_GRAPH:
+		assert(obj->type == OBJ_GRAPH);
+		/* always include all graph objects */
 		return LOFR_MARK_SEEN | LOFR_DO_SHOW;
 
 	case LOFS_COMMIT:
@@ -404,6 +419,11 @@ static enum list_objects_filter_result filter_sparse(
 	case LOFS_TAG:
 		assert(obj->type == OBJ_TAG);
 		/* always include all tag objects */
+		return LOFR_MARK_SEEN | LOFR_DO_SHOW;
+
+	case LOFS_GRAPH:
+		assert(obj->type == OBJ_GRAPH);
+		/* always include all graph objects */
 		return LOFR_MARK_SEEN | LOFR_DO_SHOW;
 
 	case LOFS_COMMIT:
@@ -574,6 +594,12 @@ static enum list_objects_filter_result filter_object_type(
 			return LOFR_MARK_SEEN | LOFR_DO_SHOW;
 		return LOFR_MARK_SEEN;
 
+	case LOFS_GRAPH:
+		assert(obj->type == OBJ_GRAPH);
+		if (filter_data->object_type == OBJ_GRAPH)
+			return LOFR_MARK_SEEN | LOFR_DO_SHOW;
+		return LOFR_MARK_SEEN;
+
 	case LOFS_COMMIT:
 		assert(obj->type == OBJ_COMMIT);
 		if (filter_data->object_type == OBJ_COMMIT)
@@ -588,7 +614,8 @@ static enum list_objects_filter_result filter_object_type(
 		 * need to walk down trees.
 		 */
 		if (filter_data->object_type == OBJ_COMMIT ||
-		    filter_data->object_type == OBJ_TAG)
+		    filter_data->object_type == OBJ_TAG ||
+		    filter_data->object_type == OBJ_GRAPH)
 			return LOFR_SKIP_TREE;
 
 		if (filter_data->object_type == OBJ_TREE)

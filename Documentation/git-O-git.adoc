@@ -18,20 +18,21 @@ SYNOPSIS
 DESCRIPTION
 -----------
 `git O-git` is an experimental plumbing command for graph-native project
-state. It stores a small `graph v1` payload as an ordinary Git blob and, by
-default, updates `refs/graphs/main` to point at that blob.
+state. It stores a small `graph v1` payload as a native Git `graph` object and,
+by default, updates `refs/graphs/main` to point at that object.
 
-This is deliberately compatible with today's object database. The payload is a
-blob first, so ordinary commands such as linkgit:git-cat-file[1] can inspect it.
-A later repository-format experiment can promote the same payload discipline to
-a native graph object type.
+Repositories that receive native graph objects are upgraded to repository
+format version 1 and marked with `extensions.graphObjects=true`, so older Git
+implementations do not silently operate on a repository whose object database
+contains type 5 objects. `show` can still display legacy blob-backed O-git
+payloads when the blob starts with a recognized O-git graph payload.
 
 
 COMMANDS
 --------
 snapshot::
-	Create a `graph v1` snapshot payload, write it as a blob object, print the
-	blob object ID, and update the graph ref unless `--no-update-ref` is used.
+	Create a `graph v1` snapshot payload, write it as a graph object, print the
+	graph object ID, and update the graph ref unless `--no-update-ref` is used.
 	With `--stdin`, read the complete graph payload from standard input instead
 	of building the small line-oriented payload internally.
 
@@ -52,7 +53,7 @@ OPTIONS
 	Graph ref to update or read. Defaults to `refs/graphs/main`.
 
 --no-update-ref::
-	With `snapshot`, write the blob object but leave the graph ref unchanged.
+	With `snapshot`, write the graph object but leave the graph ref unchanged.
 
 --stdin::
 	Read the complete graph payload from standard input. This is the integration

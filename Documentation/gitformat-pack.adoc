@@ -79,10 +79,11 @@ Valid object types are:
 - OBJ_TREE (2)
 - OBJ_BLOB (3)
 - OBJ_TAG (4)
+- OBJ_GRAPH (5)
 - OBJ_OFS_DELTA (6)
 - OBJ_REF_DELTA (7)
 
-Type 5 is reserved for future expansion. Type 0 is invalid.
+Type 0 is invalid.
 
 === Object encoding
 
@@ -113,10 +114,10 @@ computation.
 
 === Deltified representation
 
-Conceptually there are only four object types: commit, tree, tag and
-blob. However to save space, an object could be stored as a "delta" of
+Conceptually there are five object types: commit, tree, tag, blob and
+graph. However to save space, an object could be stored as a "delta" of
 another "base" object. These representations are assigned new types
-ofs-delta and ref-delta, which is only valid in a pack file.
+ofs-delta and ref-delta, which are only valid in a pack file.
 
 Both ofs-delta and ref-delta store the "delta" to be applied to
 another object (called 'base object') to reconstruct the object. The

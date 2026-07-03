@@ -8,8 +8,9 @@ shallow.o: shallow.c git-compat-util.h compat/posix.h \
   pkt-line.h refs.h object-name.h oid-array.h path.h diff.h pathspec.h \
   revision.h grep.h userdiff.h notes-cache.h notes.h pretty.h date.h \
   commit-slab-decl.h decorate.h ident.h list-objects-filter-options.h \
-  gettext.h prio-queue.h strvec.h commit-slab.h commit-slab-impl.h \
-  list-objects.h commit-reach.h shallow.h statinfo.h trace.h
+  gettext.h /opt/homebrew/opt/gettext/include/libintl.h prio-queue.h \
+  strvec.h commit-slab.h commit-slab-impl.h list-objects.h \
+  commit-reach.h shallow.h statinfo.h trace.h
 git-compat-util.h:
 compat/posix.h:
 compat/../sane-ctype.h:
@@ -64,6 +65,7 @@ decorate.h:
 ident.h:
 list-objects-filter-options.h:
 gettext.h:
+/opt/homebrew/opt/gettext/include/libintl.h:
 prio-queue.h:
 strvec.h:
 commit-slab.h:

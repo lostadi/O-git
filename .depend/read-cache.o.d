@@ -8,14 +8,15 @@ read-cache.o: read-cache.c git-compat-util.h compat/posix.h \
   object-name.h commit.h add-interactive.h add-patch.h dir.h statinfo.h \
   object-file.h git-zlib.h compat/zlib-compat.h odb.h oidset.h khash.h \
   oidmap.h thread-utils.h odb/source-loose.h odb/source.h \
-  odb/transaction.h oid-array.h gettext.h mem-pool.h name-hash.h path.h \
-  preload-index.h read-cache.h read-cache-ll.h resolve-undo.h revision.h \
-  grep.h userdiff.h notes-cache.h notes.h pretty.h commit-slab-decl.h \
-  decorate.h ident.h list-objects-filter-options.h prio-queue.h strvec.h \
-  trace2.h varint.h split-index.h symlinks.h utf8.h fsmonitor.h \
-  fsmonitor-ll.h fsmonitor-settings.h trace.h progress.h sparse-index.h \
-  csum-file.h write-or-die.h promisor-remote.h hook.h run-command.h \
-  submodule.h submodule-config.h advice.h
+  odb/transaction.h oid-array.h gettext.h \
+  /opt/homebrew/opt/gettext/include/libintl.h mem-pool.h name-hash.h \
+  path.h preload-index.h read-cache.h read-cache-ll.h resolve-undo.h \
+  revision.h grep.h userdiff.h notes-cache.h notes.h pretty.h \
+  commit-slab-decl.h decorate.h ident.h list-objects-filter-options.h \
+  prio-queue.h strvec.h trace2.h varint.h split-index.h symlinks.h \
+  utf8.h fsmonitor.h fsmonitor-ll.h fsmonitor-settings.h trace.h \
+  progress.h sparse-index.h csum-file.h write-or-die.h promisor-remote.h \
+  hook.h run-command.h submodule.h submodule-config.h advice.h
 git-compat-util.h:
 compat/posix.h:
 compat/../sane-ctype.h:
@@ -71,6 +72,7 @@ odb/source.h:
 odb/transaction.h:
 oid-array.h:
 gettext.h:
+/opt/homebrew/opt/gettext/include/libintl.h:
 mem-pool.h:
 name-hash.h:
 path.h:

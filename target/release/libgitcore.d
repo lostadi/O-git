@@ -1,1 +1,1 @@
-/Users/ustad/O-git/target/release/libgitcore.a: /Users/ustad/O-git/build.rs /Users/ustad/O-git/src/csum_file.rs /Users/ustad/O-git/src/hash.rs /Users/ustad/O-git/src/lib.rs /Users/ustad/O-git/src/loose.rs /Users/ustad/O-git/src/varint.rs
+/Users/ustad/tmp/O-git/target/release/libgitcore.a: /Users/ustad/tmp/O-git/build.rs /Users/ustad/tmp/O-git/src/csum_file.rs /Users/ustad/tmp/O-git/src/hash.rs /Users/ustad/tmp/O-git/src/lib.rs /Users/ustad/tmp/O-git/src/loose.rs /Users/ustad/tmp/O-git/src/varint.rs

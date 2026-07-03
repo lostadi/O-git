@@ -6,6 +6,7 @@
 #include "delta.h"
 #include "environment.h"
 #include "gettext.h"
+#include "graph-object.h"
 #include "hex.h"
 #include "pack.h"
 #include "csum-file.h"
@@ -576,6 +577,7 @@ static void *unpack_raw_entry(struct object_entry *obj,
 	case OBJ_TREE:
 	case OBJ_BLOB:
 	case OBJ_TAG:
+	case OBJ_GRAPH:
 		break;
 	default:
 		bad_object(obj->idx.offset, _("unknown object type %d"), obj->type);
@@ -877,6 +879,13 @@ static void do_record_outgoing_links(struct object *obj)
 	} else if (obj->type == OBJ_TAG) {
 		struct tag *tag = (struct tag *) obj;
 		record_outgoing_link(get_tagged_oid(tag));
+	} else if (obj->type == OBJ_GRAPH) {
+		struct graph *graph = (struct graph *) obj;
+
+		if (parse_graph(the_repository, graph))
+			return;
+		for (size_t i = 0; i < graph->refs.nr; i++)
+			record_outgoing_link(&graph->refs.oid[i]);
 	}
 }
 

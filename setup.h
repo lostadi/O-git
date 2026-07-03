@@ -185,6 +185,7 @@ struct repository_format {
 	char *partial_clone; /* value of extensions.partialclone */
 	int worktree_config;
 	int relative_worktrees;
+	int graph_objects;
 	int submodule_path_cfg;
 	int is_bare;
 	int hash_algo;

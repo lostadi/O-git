@@ -6,8 +6,9 @@ merge-ort.o: merge-ort.c git-compat-util.h compat/posix.h \
   attr.h cache-tree.h tree.h object.h tree-walk.h commit.h \
   add-interactive.h add-patch.h color.h commit-reach.h commit-slab.h \
   commit-slab-decl.h commit-slab-impl.h config.h parse.h diff.h \
-  pathspec.h diffcore.h dir.h statinfo.h gettext.h hex.h hex-ll.h \
-  entry.h convert.h merge-ll.h xdiff/xdiff.h match-trees.h mem-pool.h \
+  pathspec.h diffcore.h dir.h statinfo.h gettext.h \
+  /opt/homebrew/opt/gettext/include/libintl.h hex.h hex-ll.h entry.h \
+  convert.h merge-ll.h xdiff/xdiff.h match-trees.h mem-pool.h \
   object-file.h git-zlib.h compat/zlib-compat.h odb.h oidset.h khash.h \
   oidmap.h thread-utils.h odb/source-loose.h odb/source.h object-name.h \
   oid-array.h path.h promisor-remote.h read-cache-ll.h refs.h revision.h \
@@ -57,6 +58,7 @@ diffcore.h:
 dir.h:
 statinfo.h:
 gettext.h:
+/opt/homebrew/opt/gettext/include/libintl.h:
 hex.h:
 hex-ll.h:
 entry.h:

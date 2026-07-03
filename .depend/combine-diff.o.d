@@ -8,7 +8,8 @@ combine-diff.o: combine-diff.c git-compat-util.h compat/posix.h \
   object-name.h quote.h xdiff-interface.h xdiff/xdiff.h xdiff/xmacros.h \
   log-tree.h refs.h tree.h userdiff.h notes-cache.h notes.h oid-array.h \
   revision.h grep.h pretty.h date.h commit-slab-decl.h decorate.h \
-  ident.h list-objects-filter-options.h gettext.h prio-queue.h strvec.h
+  ident.h list-objects-filter-options.h gettext.h \
+  /opt/homebrew/opt/gettext/include/libintl.h prio-queue.h strvec.h
 git-compat-util.h:
 compat/posix.h:
 compat/../sane-ctype.h:
@@ -65,5 +66,6 @@ decorate.h:
 ident.h:
 list-objects-filter-options.h:
 gettext.h:
+/opt/homebrew/opt/gettext/include/libintl.h:
 prio-queue.h:
 strvec.h:

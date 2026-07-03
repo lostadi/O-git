@@ -7,7 +7,8 @@ t/helper/test-read-midx.o: t/helper/test-read-midx.c t/helper/test-tool.h \
   thread-utils.h pack-bitmap.h ewah/ewok.h pack.h csum-file.h \
   write-or-die.h pack-objects.h packfile.h list.h odb/source-files.h \
   odb/source.h refs.h object-name.h strbuf.h commit.h add-interactive.h \
-  add-patch.h color.h setup.h gettext.h pack-revindex.h
+  add-patch.h color.h setup.h gettext.h \
+  /opt/homebrew/opt/gettext/include/libintl.h pack-revindex.h
 t/helper/test-tool.h:
 git-compat-util.h:
 compat/posix.h:
@@ -55,4 +56,5 @@ add-patch.h:
 color.h:
 setup.h:
 gettext.h:
+/opt/homebrew/opt/gettext/include/libintl.h:
 pack-revindex.h:

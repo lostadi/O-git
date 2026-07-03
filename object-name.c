@@ -316,7 +316,8 @@ static int show_ambiguous_object(const struct object_id *oid, void *data)
 	}
 
 	assert(type == OBJ_TREE || type == OBJ_COMMIT ||
-	       type == OBJ_BLOB || type == OBJ_TAG);
+	       type == OBJ_BLOB || type == OBJ_TAG ||
+	       type == OBJ_GRAPH);
 
 	if (type == OBJ_COMMIT) {
 		struct strbuf date = STRBUF_INIT;
@@ -385,6 +386,12 @@ static int show_ambiguous_object(const struct object_id *oid, void *data)
 		 * object output. E.g. "deadbeef blob".
 		 */
 		strbuf_addf(sb, _("%s blob"), hash);
+	} else if (type == OBJ_GRAPH) {
+		/*
+		 * TRANSLATORS: This is a line of ambiguous <type>
+		 * object output. E.g. "deadbeef graph".
+		 */
+		strbuf_addf(sb, _("%s graph"), hash);
 	}
 
 

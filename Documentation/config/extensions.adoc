@@ -18,6 +18,14 @@ Note that the functionality enabled by this extension is incomplete and subject
 to change.  It currently exists only to allow development and testing of
 the underlying feature and is not designed to be enabled by end users.
 
+graphObjects:::
+	If enabled, indicates that the repository may contain native graph
+	objects stored with object type `graph` and pack type 5. Implementations
+	that do not understand this extension must not operate on the repository.
++
+This extension is set automatically by linkgit:git-O-git[1] before it writes
+the first native graph snapshot.
+
 noop:::
 	This extension does not change git's behavior at all. It is useful only
 	for testing format-1 compatibility.

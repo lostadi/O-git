@@ -4,7 +4,8 @@ loose.o: loose.c git-compat-util.h compat/posix.h compat/../sane-ctype.h \
   git-zlib.h compat/zlib-compat.h object.h odb.h oidset.h khash.h \
   oidmap.h hashmap.h string-list.h thread-utils.h odb/source-loose.h \
   odb/source.h odb/source-files.h hex.h hex-ll.h repository.h strmap.h \
-  repo-settings.h environment.h branch.h gettext.h loose.h lockfile.h \
+  repo-settings.h environment.h branch.h gettext.h \
+  /opt/homebrew/opt/gettext/include/libintl.h loose.h lockfile.h \
   tempfile.h list.h strbuf.h oidtree.h cbtree.h mem-pool.h
 git-compat-util.h:
 compat/posix.h:
@@ -40,6 +41,7 @@ repo-settings.h:
 environment.h:
 branch.h:
 gettext.h:
+/opt/homebrew/opt/gettext/include/libintl.h:
 loose.h:
 lockfile.h:
 tempfile.h:

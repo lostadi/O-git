@@ -7,7 +7,8 @@ pseudo-merge.o: pseudo-merge.c git-compat-util.h compat/posix.h \
   object.h commit.h add-interactive.h add-patch.h color.h pack-bitmap.h \
   pack.h csum-file.h write-or-die.h pack-objects.h odb.h oidset.h \
   oidmap.h thread-utils.h packfile.h list.h odb/source-files.h \
-  odb/source.h alloc.h progress.h gettext.h hex.h hex-ll.h
+  odb/source.h alloc.h progress.h gettext.h \
+  /opt/homebrew/opt/gettext/include/libintl.h hex.h hex-ll.h
 git-compat-util.h:
 compat/posix.h:
 compat/../sane-ctype.h:
@@ -57,5 +58,6 @@ odb/source.h:
 alloc.h:
 progress.h:
 gettext.h:
+/opt/homebrew/opt/gettext/include/libintl.h:
 hex.h:
 hex-ll.h:

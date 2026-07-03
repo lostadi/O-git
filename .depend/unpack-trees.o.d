@@ -3,8 +3,9 @@ unpack-trees.o: unpack-trees.c git-compat-util.h compat/posix.h \
   wrapper.h banned.h advice.h strvec.h repository.h strmap.h hashmap.h \
   string-list.h repo-settings.h environment.h branch.h parse.h dir.h \
   hash.h sha1dc_git.h sha1dc/sha1.h sha256/block/sha256.h pathspec.h \
-  statinfo.h strbuf.h gettext.h hex.h hex-ll.h name-hash.h tree.h \
-  object.h tree-walk.h cache-tree.h unpack-trees.h convert.h \
+  statinfo.h strbuf.h gettext.h \
+  /opt/homebrew/opt/gettext/include/libintl.h hex.h hex-ll.h name-hash.h \
+  tree.h object.h tree-walk.h cache-tree.h unpack-trees.h convert.h \
   read-cache-ll.h progress.h refs.h object-name.h commit.h \
   add-interactive.h add-patch.h color.h attr.h read-cache.h \
   split-index.h sparse-index.h submodule.h submodule-config.h config.h \
@@ -37,6 +38,7 @@ pathspec.h:
 statinfo.h:
 strbuf.h:
 gettext.h:
+/opt/homebrew/opt/gettext/include/libintl.h:
 hex.h:
 hex-ll.h:
 name-hash.h:
