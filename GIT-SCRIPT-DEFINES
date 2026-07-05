@@ -1,1 +1,1 @@
-/bin/sh:diff: /Users/ustad/.local/share/locale:fallthrough:: /Users/ustad/.local/share/gitweb:/usr/bin/perl:LESS=FRX LV=-c: /Users/ustad/.local/share/perl5
+/bin/sh:diff: /Users/ustad/share/locale::: /Users/ustad/share/gitweb:/usr/bin/perl:LESS=FRX LV=-c: /Users/ustad/share/perl5

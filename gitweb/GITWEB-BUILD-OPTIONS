@@ -1,7 +1,7 @@
 PERL_PATH=/usr/bin/perl
 JSMIN=
 CSSMIN=
-GIT_BINDIR=/Users/ustad/.local/bin
+GIT_BINDIR=/Users/ustad/bin
 GITWEB_CONFIG=gitweb_config.perl
 GITWEB_CONFIG_SYSTEM=/etc/gitweb.conf
 GITWEB_CONFIG_COMMON=/etc/gitweb-common.conf

@@ -1,6 +1,6 @@
 #!/usr/bin/perl
 
-use lib (split(/:/, $ENV{GITPERLLIB} || '/Users/ustad/.local/share/perl5'));
+use lib (split(/:/, $ENV{GITPERLLIB} || '/Users/ustad/share/perl5'));
 # Copyright (C) 2006, Eric Wong <normalperson@yhbt.net>
 # License: GPL v2 or later
 require v5.26;

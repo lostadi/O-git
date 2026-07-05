@@ -1,6 +1,7 @@
 scalar.o: scalar.c git-compat-util.h compat/posix.h \
   compat/../sane-ctype.h compat/precompose_utf8.h compat/bswap.h \
-  wrapper.h banned.h abspath.h gettext.h parse-options.h config.h \
+  wrapper.h banned.h abspath.h gettext.h \
+  /opt/homebrew/opt/gettext/include/libintl.h parse-options.h config.h \
   hashmap.h string-list.h repository.h strmap.h repo-settings.h \
   environment.h branch.h parse.h run-command.h thread-utils.h strvec.h \
   simple-ipc.h pkt-line.h strbuf.h fsmonitor-ipc.h fsmonitor-settings.h \
@@ -18,6 +19,7 @@ wrapper.h:
 banned.h:
 abspath.h:
 gettext.h:
+/opt/homebrew/opt/gettext/include/libintl.h:
 parse-options.h:
 config.h:
 hashmap.h:

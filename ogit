@@ -1,0 +1,5 @@
+#!/usr/bin/env sh
+set -eu
+
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+exec cargo run --quiet --manifest-path "$ROOT/o-git/Cargo.toml" --bin ogit -- "$@"

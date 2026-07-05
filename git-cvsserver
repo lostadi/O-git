@@ -1,6 +1,6 @@
 #!/usr/bin/perl
 
-use lib (split(/:/, $ENV{GITPERLLIB} || '/Users/ustad/.local/share/perl5'));
+use lib (split(/:/, $ENV{GITPERLLIB} || '/Users/ustad/share/perl5'));
 
 ####
 #### This application is a CVS emulation layer for git.

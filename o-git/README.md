@@ -30,32 +30,52 @@ OGIT_GIT=/path/to/git target/debug/O-git snapshot ...
 
 ## Usage
 
-The goal is **minimum ceremony**. Run `O-git <command> --help` for the complete list of options with descriptions.
+The goal is **minimum ceremony**. Run `./ogit help` for the common command list
+or `./ogit <command> --help` for command-specific options.
 
 ```sh
+# from the repository root, use the local launcher
+./ogit info
+./ogit understand
+./ogit u
+
+# machine-readable orientation report for scripts
+./ogit info --json
+
+# optional cap when a tree is too large for a quick language count
+./ogit info --max-files 1000
+
 # just capture the current state (intent auto-derived from last commit)
-O-git snapshot
+./ogit snapshot
 
 # or with explicit label when you want one
-O-git snapshot --intent "ablation wave 3"
+./ogit snapshot --intent "ablation wave 3"
 
 # typical with specific files
-O-git snapshot --input configs/wave3.yaml --output results/metrics.json
+./ogit snapshot --input configs/wave3.yaml --output results/metrics.json
 
-O-git show
-O-git fsck
+./ogit show
+./ogit fsck
 ```
+
+If installed on your `PATH`, use `ogit info` instead of `./ogit info`.
 
 Run a command and automatically snapshot the result (intent defaults to the command):
 
 ```sh
-O-git run -- python train.py --config configs/wave3.yaml
+./ogit run -- python train.py --config configs/wave3.yaml
 ```
 
 This records the exact command, its exit code, git state, environment, and hashes of declared inputs/outputs.
 
 `run` records the child command and exit code. It still writes a Git graph blob
 if the child command fails, then exits with the same non-zero code.
+
+`info`, `inspect`, and `u` are aliases for `understand`. They are read-only.
+They scan the current repo or directory, skip common cache/build folders, and
+print the information O-git can use: Git state, language mix, project
+manifests, O-lang `# ogit:` declarations, saved receipts, visible graph
+artifacts, and useful next commands.
 
 ## Current Model
 
